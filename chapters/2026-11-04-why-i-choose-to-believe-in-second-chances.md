@@ -1,5 +1,6 @@
 ---
-title: "Why I Choose to Believe in Second Chances"
+title: "Why I Believe in Second Chances"
+slug: why-i-choose-to-believe-in-second-chances
 date: 2026-11-04
 quote: "Grace doesn't tell us that our mistakes don't matter. Grace tells us they don't have to have the final word."
 themes: [Second Chances, Faith, Forgiveness]
