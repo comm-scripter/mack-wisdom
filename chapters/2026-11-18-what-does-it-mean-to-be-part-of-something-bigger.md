@@ -110,7 +110,7 @@ God created us for fellowship, to share our lives, encourage one another, and ex
 
 We're called to care for one another and walk alongside each other through the different seasons of life.
 
-I We were made for connection.
+> *We were made for connection.*
 
 The people in our lives are what make a place feel like home. And one of the greatest things we can do is help somebody else experience that same feeling.
 
@@ -130,7 +130,7 @@ Those simple efforts strengthen the relationships that hold our communities toge
 
 > *We all need somewhere we belong. And more importantly, we all need each other.*
 
-Because the greatest gift of community is knowing we matter to one another. And together, we make each other's lives better.
+> *Because the greatest gift of community is knowing we matter to one another. And together, we make each other's lives better.*
 
 > *God bless you and your family. God bless Houston.*
 
