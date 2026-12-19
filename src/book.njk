@@ -1,0 +1,41 @@
+---
+permalink: /book/
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ site.title }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/print.css">
+</head>
+<body class="print-book">
+  <section class="pb-cover">
+    <p class="eyebrow">Letters from Houston</p>
+    <h1>Words of Wisdom<br><span>from Mattress Mack</span></h1>
+    <p class="pb-sub">{{ book.chapters.length }} letters · {{ book.chapters[0].date | longDate if book.chapters.length }}–{{ book.newestFirst[0].date | longDate if book.chapters.length }}</p>
+    <p class="pb-note">An unofficial fan collection of Jim “Mattress Mack” McIngvale’s “From Mack” letters to Gallery Furniture customers. Words belong to their author.<br>{{ site.url }}</p>
+  </section>
+
+  <section class="pb-toc">
+    <h2>Contents</h2>
+    <ol>
+      {% for c in book.chapters %}<li><a href="#ch-{{ c.slug }}"><span>{{ c.title }}</span><span class="pb-dots"></span><span class="pb-date">{{ c.date | longDate }}</span></a></li>{% endfor %}
+    </ol>
+  </section>
+
+  {% for c in book.chapters %}
+  <article class="chapter pb-chapter" id="ch-{{ c.slug }}">
+    <header class="chapter-head">
+      <p class="eyebrow">Chapter {{ c.number }}</p>
+      <h1>{{ c.title }}</h1>
+      <p class="meta">{{ c.date | longDate }}{% if c.themes.length %} · {{ c.themes | join(" · ") }}{% endif %}</p>
+      {% if c.quote %}<blockquote class="epigraph">“{{ c.quote }}”</blockquote>{% endif %}
+    </header>
+    <div class="letter">{{ c.html | safe }}</div>
+  </article>
+  {% endfor %}
+</body>
+</html>

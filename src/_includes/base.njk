@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = (title + " · " + site.title) if title else site.title %}
+  {%- set pageDesc = description or site.description %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:type" content="{{ 'article' if chapter else 'website' }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {%- set card = ("/cards/og/" + chapter.slug + ".png") if chapter else "/cards/og/cover.png" %}
+  <meta property="og:image" content="{{ site.url }}{{ card }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/">{{ site.shortTitle }}</a>
+    <nav>
+      <a href="/#contents">Chapters</a>
+      <a href="/themes/">Themes</a>
+      <a href="/search/">Search</a>
+      <a href="/#downloads">Download</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  <footer class="footer">
+    <p>An unofficial fan collection of Jim “Mattress Mack” McIngvale’s “From Mack” letters to Gallery Furniture customers, shared with gratitude. Words belong to their author. Not affiliated with or endorsed by <a href="https://www.galleryfurniture.com/" rel="noopener">Gallery Furniture</a>.</p>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

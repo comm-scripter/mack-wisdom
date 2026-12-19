@@ -1,0 +1,22 @@
+/* Whole-book layout, printed to PDF by scripts/book.mjs */
+@page { size: 6in 9in; margin: .75in .7in .8in; @bottom-center { content: counter(page); font: 9pt "Inter", sans-serif; color: #888; } }
+:root { --paper: #fff; --card: #fff; --ink: #1f2433; --muted: #646a78; --navy: #1c2b45; --gold: #a07a3f; --line: #ddd; }
+html, body.print-book { background: #fff; color: var(--ink); font-size: 10.5pt; line-height: 1.55; }
+.print-book a { color: inherit; text-decoration: none; }
+.pb-cover { height: 7.3in; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.pb-cover h1 { font-size: 30pt; }
+.pb-sub { font: 10pt "Inter", sans-serif; color: var(--muted); }
+.pb-note { margin-top: auto; font: 8pt/1.5 "Inter", sans-serif; color: var(--muted); }
+.pb-toc { page-break-after: always; }
+.pb-toc h2 { font-size: 18pt; color: var(--navy); }
+.pb-toc ol { padding-left: 1.2em; }
+.pb-toc li { margin: .5em 0; }
+.pb-toc a { display: flex; gap: .4em; align-items: baseline; }
+.pb-dots { flex: 1; border-bottom: 1px dotted #bbb; }
+.pb-date { font: 8.5pt "Inter", sans-serif; color: var(--muted); }
+.pb-chapter { margin: 0; max-width: none; page-break-before: always; }
+.pb-chapter .chapter-head { margin-bottom: 1.5em; }
+.pb-chapter .chapter-head h1 { font-size: 22pt; }
+.pb-chapter .epigraph { font-size: 11.5pt; margin-top: 1em; }
+.pb-chapter .letter blockquote { font-size: 11pt; break-inside: avoid; }
+.pb-chapter .letter p { orphans: 3; widows: 3; }

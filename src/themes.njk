@@ -1,0 +1,23 @@
+---
+layout: base.njk
+pagination:
+  data: book.themes
+  size: 1
+  alias: theme
+permalink: "/themes/{{ theme.slug }}/"
+eleventyComputed:
+  title: "Theme: {{ theme.name }}"
+---
+<section class="theme-page">
+  <p class="eyebrow"><a href="/themes/">All themes</a></p>
+  <h1>{{ theme.name }}</h1>
+  <p class="count">{{ theme.chapters.length }} chapter{{ "s" if theme.chapters.length != 1 }}</p>
+  <ul class="quote-list">
+    {% for c in theme.chapters %}
+    <li>
+      <a href="/chapters/{{ c.slug }}/"><span class="num">Chapter {{ c.number }}</span> <strong>{{ c.title }}</strong></a>
+      <blockquote>“{{ c.quote }}”</blockquote>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

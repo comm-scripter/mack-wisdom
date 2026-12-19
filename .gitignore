@@ -1,0 +1,11 @@
+node_modules/
+_site/
+.cache/
+# Raw emails contain the recipient's address and tracking links: never commit them
+Letters/
+inbox/
+*.eml
+*.pdf
+!/_site/*.pdf
+# Tesseract language data downloaded by ingest
+*.traineddata

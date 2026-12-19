@@ -1,0 +1,46 @@
+---
+layout: base.njk
+bodyClass: chapter-page
+pagination:
+  data: book.chapters
+  size: 1
+  alias: chapter
+permalink: "/chapters/{{ chapter.slug }}/"
+eleventyComputed:
+  title: "{{ chapter.title }}"
+  description: "“{{ chapter.quote }}”: Chapter {{ chapter.number }} of Words of Wisdom from Mattress Mack."
+---
+<article class="chapter" data-pagefind-body>
+  <header class="chapter-head">
+    <p class="eyebrow" data-pagefind-ignore>Chapter {{ chapter.number }}</p>
+    <h1 data-pagefind-meta="title">{{ chapter.title }}</h1>
+    <p class="meta" data-pagefind-ignore>
+      <time datetime="{{ chapter.date }}">{{ chapter.date | longDate }}</time> · {{ chapter.readingMinutes }} min read
+      {% if chapter.draft %}<em class="draft">draft</em>{% endif %}
+    </p>
+    {% if chapter.themes.length %}
+    <p class="tags" data-pagefind-ignore>{% for t in chapter.themes %}<a class="chip" href="/themes/{{ t | slugify }}/" data-pagefind-filter="theme">{{ t }}</a>{% endfor %}</p>
+    {% endif %}
+    {% if chapter.quote %}<blockquote class="epigraph">“{{ chapter.quote }}”</blockquote>{% endif %}
+  </header>
+
+  <div class="letter">
+    {{ chapter.html | safe }}
+  </div>
+</article>
+
+<aside class="chapter-tools" data-pagefind-ignore>
+  <button type="button" class="btn" data-share data-title="{{ chapter.title }}" data-text="“{{ chapter.quote }}” — Mattress Mack">Share this chapter</button>
+  <a class="btn btn-outline" href="/cards/{{ chapter.slug }}.png" download="{{ chapter.slug }}-quote.png">Download quote card</a>
+  {% if chapter.original %}
+  <details class="original">
+    <summary>View the original letter</summary>
+    <img src="/{{ chapter.original }}" alt="The original emailed letter: {{ chapter.title }}" loading="lazy">
+  </details>
+  {% endif %}
+</aside>
+
+<nav class="pager" aria-label="Chapters" data-pagefind-ignore>
+  {% if chapter.prev %}<a class="prev" href="/chapters/{{ chapter.prev.slug }}/"><small>← Previous</small>{{ chapter.prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if chapter.next %}<a class="next" href="/chapters/{{ chapter.next.slug }}/"><small>Next →</small>{{ chapter.next.title }}</a>{% else %}<a class="next" href="/#contents"><small>The end, for now</small>Back to contents</a>{% endif %}
+</nav>

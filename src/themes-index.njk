@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: Themes
+permalink: /themes/
+---
+<section class="theme-page">
+  <h1>Themes</h1>
+  <p class="lede">The same ideas come up again and again in Mack’s letters. Pick one to read every chapter that touches it.</p>
+  <ul class="theme-grid">
+    {% for t in book.themes %}
+    <li><a href="/themes/{{ t.slug }}/"><strong>{{ t.name }}</strong><span>{{ t.chapters.length }} chapter{{ "s" if t.chapters.length != 1 }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>

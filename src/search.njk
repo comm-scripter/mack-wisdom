@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Search
+permalink: /search/
+---
+<section class="search-page">
+  <h1>Search the letters</h1>
+  <div id="search"></div>
+  <noscript>Search needs JavaScript.</noscript>
+</section>
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false, openFilters: ["theme"] });
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) ui.triggerSearch(q);
+  });
+</script>
