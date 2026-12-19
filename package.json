@@ -6,7 +6,8 @@
     "ingest": "node scripts/ingest.mjs",
     "dev": "eleventy --serve",
     "build": "eleventy && node scripts/cards.mjs && node scripts/book.mjs && pagefind --site _site",
-    "cards": "node scripts/cards.mjs"
+    "cards": "node scripts/cards.mjs",
+    "ads": "node scripts/ads.mjs"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +25,7 @@
     "markdown-it": "^15.1.1",
     "pagefind": "^1.6.0",
     "puppeteer": "^26.3.0",
+    "qrcode": "^1.5.4",
     "satori": "^0.67.1",
     "sharp": "^0.35.6",
     "tesseract.js": "^7.0.0"
