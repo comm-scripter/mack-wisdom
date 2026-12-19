@@ -54,7 +54,7 @@ It can change the way you trust people.
 
 It can steal your peace from moments that should have been good.
 
-> *At some point, you have to ask yourself how long you want vesterday to keep taking something from today.*
+> *At some point, you have to ask yourself how long you want yesterday to keep taking something from today.*
 
 That doesn't mean forgiveness is easy.
 
@@ -128,7 +128,7 @@ We can choose not to let one painful chapter determine everything that comes aft
 
 > *Forgiveness doesn't change what happened yesterday. But it can change what we carry into tomorrow.*
 
-And sometimes letting go of what hurt us is one of the greatest gifts we can give ourselves.
+> *And sometimes letting go of what hurt us is one of the greatest gifts we can give ourselves.*
 
 > *God bless you and your family. God bless Houston.*
 

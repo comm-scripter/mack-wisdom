@@ -110,9 +110,7 @@ But don't become so focused on building a living that you overlook the things th
 
 And when you have the opportunity to do right by somebody, do it.
 
-At the end of the day, some of the greatest things we can possess aren't possessions at all.
-
-They're the things money can't buy.
+> *At the end of the day, some of the greatest things we can possess aren't possessions at all. They're the things money can't buy.*
 
 > *God bless you and your family. God bless Houston.*
 

@@ -204,7 +204,7 @@ As long as there is another day in front of us, there is another opportunity to 
 
 I believe God gives us the opportunity to turn back, begin again, and become better than we were before.
 
-And I believe we should leave room for one another to do the same.
+> *And I believe we should leave room for one another to do the same.*
 
 > *God bless you and your family. God bless Houston.*
 
