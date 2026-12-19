@@ -1,25 +1,37 @@
 ---
 layout: base.njk
 bodyClass: chapter-page
+ogType: article
 pagination:
-  data: book.chapters
+  data: book.chapterPages
   size: 1
-  alias: chapter
-permalink: "/chapters/{{ chapter.slug }}/"
+  alias: item
+permalink: "{{ ('/chapters/' + item.chapter.slug + '/') | locale(item.lang) }}"
 eleventyComputed:
-  title: "{{ chapter.title }}"
-  description: "“{{ chapter.quote }}”: Chapter {{ chapter.number }} of Words of Wisdom from Mattress Mack."
+  lang: "{{ item.lang }}"
+  path: "/chapters/{{ item.chapter.slug }}/"
+  title: "{{ item.chapter.title }}"
+  description: "{{ i18n[item.lang].chapterDescription(item.chapter.quote, item.chapter.number) }}"
+  ogCard: "{{ ('/cards/og/' + item.chapter.slug + '.png') | locale(item.lang) }}"
 ---
-<article class="chapter" data-pagefind-body>
+{%- set chapter = item.chapter %}
+{%- set lang = item.lang %}
+{%- set t = i18n[lang] %}
+<article class="chapter" data-pagefind-body{% if not chapter.translated %} lang="en"{% endif %}>
   <header class="chapter-head">
-    <p class="eyebrow" data-pagefind-ignore>Chapter {{ chapter.number }}</p>
+    <p class="eyebrow" data-pagefind-ignore lang="{{ lang }}">{{ t.chapter }} {{ chapter.number }}</p>
     <h1 data-pagefind-meta="title">{{ chapter.title }}</h1>
-    <p class="meta" data-pagefind-ignore>
-      <time datetime="{{ chapter.date }}">{{ chapter.date | longDate }}</time> · {{ chapter.readingMinutes }} min read
-      {% if chapter.draft %}<em class="draft">draft</em>{% endif %}
+    <p class="meta" data-pagefind-ignore lang="{{ lang }}">
+      <time datetime="{{ chapter.date }}">{{ chapter.date | longDate(lang) }}</time> · {{ t.minRead(chapter.readingMinutes) }}
+      {% if chapter.draft %}<em class="draft">{{ t.draft }}</em>{% endif %}
     </p>
     {% if chapter.themes.length %}
-    <p class="tags" data-pagefind-ignore>{% for t in chapter.themes %}<a class="chip" href="/themes/{{ t | slugify }}/" data-pagefind-filter="theme">{{ t }}</a>{% endfor %}</p>
+    <p class="tags" data-pagefind-ignore lang="{{ lang }}">{% for th in chapter.themes %}<a class="chip" href="{{ ('/themes/' + th.slug + '/') | locale(lang) }}" data-pagefind-filter="theme">{{ th.name }}</a>{% endfor %}</p>
+    {% endif %}
+    {% if not chapter.translated and t.untranslatedNote %}
+    <p class="translation-note" data-pagefind-ignore lang="{{ lang }}">{{ t.untranslatedNote }}</p>
+    {% elif chapter.translated and t.translationNote %}
+    <p class="translation-note" data-pagefind-ignore>{{ t.translationNote }}</p>
     {% endif %}
     {% if chapter.quote %}<blockquote class="epigraph">“{{ chapter.quote }}”</blockquote>{% endif %}
   </header>
@@ -30,17 +42,17 @@ eleventyComputed:
 </article>
 
 <aside class="chapter-tools" data-pagefind-ignore>
-  <button type="button" class="btn" data-share data-title="{{ chapter.title }}" data-text="“{{ chapter.quote }}” — Mattress Mack">Share this chapter</button>
-  <a class="btn btn-outline" href="/cards/{{ chapter.slug }}.png" download="{{ chapter.slug }}-quote.png">Download quote card</a>
+  <button type="button" class="btn" data-share data-title="{{ chapter.title }}" data-text="“{{ chapter.quote }}” — Mattress Mack">{{ t.share }}</button>
+  <a class="btn btn-outline" href="{{ ('/cards/' + chapter.slug + '.png') | locale(lang) }}" download="{{ chapter.slug }}-{{ t.cardFile }}.png">{{ t.downloadCard }}</a>
   {% if chapter.original %}
   <details class="original">
-    <summary>View the original letter</summary>
-    <img src="/{{ chapter.original }}" alt="The original emailed letter: {{ chapter.title }}" loading="lazy">
+    <summary>{{ t.viewOriginal }}</summary>
+    <img src="/{{ chapter.original }}" alt="{{ t.originalAlt(chapter.title) }}" loading="lazy">
   </details>
   {% endif %}
 </aside>
 
-<nav class="pager" aria-label="Chapters" data-pagefind-ignore>
-  {% if chapter.prev %}<a class="prev" href="/chapters/{{ chapter.prev.slug }}/"><small>← Previous</small>{{ chapter.prev.title }}</a>{% else %}<span></span>{% endif %}
-  {% if chapter.next %}<a class="next" href="/chapters/{{ chapter.next.slug }}/"><small>Next →</small>{{ chapter.next.title }}</a>{% else %}<a class="next" href="/#contents"><small>The end, for now</small>Back to contents</a>{% endif %}
+<nav class="pager" aria-label="{{ t.nav.chapters }}" data-pagefind-ignore>
+  {% if chapter.prev %}<a class="prev" href="{{ ('/chapters/' + chapter.prev.slug + '/') | locale(lang) }}"><small>{{ t.previous }}</small>{{ chapter.prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if chapter.next %}<a class="next" href="{{ ('/chapters/' + chapter.next.slug + '/') | locale(lang) }}"><small>{{ t.next }}</small>{{ chapter.next.title }}</a>{% else %}<a class="next" href="{{ '/#contents' | locale(lang) }}"><small>{{ t.theEnd }}</small>{{ t.backToContents }}</a>{% endif %}
 </nav>

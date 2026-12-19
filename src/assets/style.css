@@ -141,3 +141,7 @@ input[type="search"] { flex: 1; font: 1rem var(--sans); padding: .75rem 1rem; bo
   .toc-date { grid-column: 2; }
   .pager { grid-template-columns: 1fr; }
 }
+
+/* Language switcher and translation notes */
+.topbar nav a.lang-switch { color: var(--gold); font-weight: 600; }
+.translation-note { font: .85rem/1.5 var(--sans); color: var(--muted); background: var(--gold-soft); border-radius: var(--radius); padding: .6rem .9rem; margin: .9rem 0 1rem; }

@@ -1,16 +1,24 @@
 ---
 layout: base.njk
-title: Search
-permalink: /search/
+path: /search/
+pagination:
+  data: i18n.codes
+  size: 1
+  alias: lang
+permalink: "{{ '/search/' | locale(lang) }}"
+eleventyComputed:
+  title: "{{ i18n[lang].searchTitle }}"
 ---
+{%- set t = i18n[lang] %}
 <section class="search-page">
-  <h1>Search the letters</h1>
+  <h1>{{ t.searchHeading }}</h1>
   <div id="search"></div>
-  <noscript>Search needs JavaScript.</noscript>
+  <noscript>{{ t.searchNoJs }}</noscript>
 </section>
 <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
 <script src="/pagefind/pagefind-ui.js"></script>
 <script>
+  // Pagefind reads <html lang> and searches that language's index
   window.addEventListener("DOMContentLoaded", () => {
     const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false, openFilters: ["theme"] });
     const q = new URLSearchParams(location.search).get("q");

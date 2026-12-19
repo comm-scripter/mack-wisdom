@@ -1,6 +1,7 @@
 // Small progressive enhancements: random wisdom, theme filter, share button.
 (function () {
-  const base = (document.querySelector('link[rel="stylesheet"][href*="assets/style.css"]')?.getAttribute("href") || "/assets/style.css").replace(/assets\/style\.css.*$/, "");
+  // Interface text for the page's language comes from <body data-*>
+  const ui = document.body.dataset;
 
   // Random wisdom
   const data = document.getElementById("wisdom-data");
@@ -20,7 +21,8 @@
       setTimeout(() => {
         quote.textContent = `“${quotes[i].q}”`;
         link.textContent = quotes[i].t;
-        link.href = `${base}chapters/${quotes[i].s}/`;
+        // Keep the link's own path prefix (site base + language), swap only the slug
+        link.href = link.getAttribute("href").replace(/chapters\/[^/]+\/?$/, `chapters/${quotes[i].s}/`);
         card.classList.remove("fading");
       }, 220);
     });
@@ -52,8 +54,8 @@
         try { await navigator.share(shareData); } catch (_) { /* cancelled */ }
         return;
       }
-      try { await navigator.clipboard.writeText(location.href); toast("Link copied"); }
-      catch (_) { prompt("Copy this link:", location.href); }
+      try { await navigator.clipboard.writeText(location.href); toast(ui.copied || "Link copied"); }
+      catch (_) { prompt(ui.copyPrompt || "Copy this link:", location.href); }
     })
   );
 })();

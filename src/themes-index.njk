@@ -1,14 +1,21 @@
 ---
 layout: base.njk
-title: Themes
-permalink: /themes/
+path: /themes/
+pagination:
+  data: i18n.codes
+  size: 1
+  alias: lang
+permalink: "{{ '/themes/' | locale(lang) }}"
+eleventyComputed:
+  title: "{{ i18n[lang].themesTitle }}"
 ---
+{%- set t = i18n[lang] %}
 <section class="theme-page">
-  <h1>Themes</h1>
-  <p class="lede">The same ideas come up again and again in Mack’s letters. Pick one to read every chapter that touches it.</p>
+  <h1>{{ t.themesTitle }}</h1>
+  <p class="lede">{{ t.themesLede }}</p>
   <ul class="theme-grid">
-    {% for t in book.themes %}
-    <li><a href="/themes/{{ t.slug }}/"><strong>{{ t.name }}</strong><span>{{ t.chapters.length }} chapter{{ "s" if t.chapters.length != 1 }}</span></a></li>
+    {% for th in book[lang].themes %}
+    <li><a href="{{ ('/themes/' + th.slug + '/') | locale(lang) }}"><strong>{{ th.name }}</strong><span>{{ t.chapterCount(th.chapters.length) }}</span></a></li>
     {% endfor %}
   </ul>
 </section>

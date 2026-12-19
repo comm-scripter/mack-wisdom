@@ -18,8 +18,9 @@ The site has a table of contents with theme filters, full-text search, a "Random
    - `quote:` is the email's preview line. Swap in a favorite line if you like. It's used for the quote card and the link preview.
    - `themes:` picks from or adds to the existing ones: Faith, Forgiveness, Second Chances, Community, Family, Character, Peace.
    - Set `draft: false`.
-4. **Preview** (optional): `npm run dev` and open the URL it prints (…/mack-wisdom/).
-5. **Publish:** `git add -A && git commit -m "Add chapter: <title>" && git push`.
+4. **Translate it** (optional, see [Languages](#languages)): copy the chapter to `chapters/es/` with the same file name and translate it. Until you do, the Spanish site shows the English text with a note.
+5. **Preview** (optional): `npm run dev` and open the URL it prints (…/mack-wisdom/).
+6. **Publish:** `git add -A && git commit -m "Add chapter: <title>" && git push`.
    GitHub Actions rebuilds the site, the cards, the PDF and the EPUB, then deploys.
 
 ## Chapter file format
@@ -44,6 +45,26 @@ Body paragraphs…
 
 Chapters are numbered by date, so an older letter added later slots into the right place.
 
+## Languages
+
+The book is published in English (at the site root) and Spanish (under `/es/`). Every page has a language switch in the top bar, and each language has its own search index, quote cards, PDF and EPUB.
+
+- **Chapter translations** go in `chapters/<lang>/`, with the same file name as the English chapter. They need only the translated text. Date, themes, slug and the original image always come from the English file:
+  ```markdown
+  ---
+  title: "La importancia del perdón"
+  quote: "El perdón no cambia lo que pasó ayer. Pero sí puede cambiar lo que cargamos hacia el mañana."
+  draft: false
+  ---
+  Hola a todos:
+  …
+  ```
+  Set `draft: true` to keep a translation off the site until it has been reviewed.
+- **Interface text and theme names** are in `scripts/lib/i18n.mjs`. A new theme needs its Spanish name added under `es.themes`. Otherwise it shows in English.
+- **Adding another language:** add an entry to `LANGS` in `scripts/lib/i18n.mjs`, add its downloads to `src/_data/site.js`, and put its translations in `chapters/<code>/`.
+
+The Spanish translations are unofficial, and every Spanish chapter says so.
+
 ## Commands
 
 | Command | What it does |
@@ -59,11 +80,11 @@ Raw emails (`Letters/`, `inbox/`, `*.eml`) are **git-ignored**, because they con
 ## Layout
 
 ```
-chapters/            one Markdown file per letter (+ img/ originals)
+chapters/            one Markdown file per letter (+ img/ originals, es/ translations)
 scripts/ingest.mjs   email → draft chapter (mailparser + sharp + tesseract.js)
 scripts/cards.mjs    quote cards (satori + resvg) → _site/cards/
 scripts/book.mjs     whole-book PDF (Puppeteer) + EPUB → _site/
-scripts/lib/         shared chapter loader
+scripts/lib/         shared chapter loader + i18n strings
 src/                 Eleventy templates, CSS, JS
 .github/workflows/   build + deploy to GitHub Pages
 ```

@@ -1,72 +1,80 @@
 ---
 layout: base.njk
 bodyClass: home
+path: /
+pagination:
+  data: i18n.codes
+  size: 1
+  alias: lang
+permalink: "{{ '/' | locale(lang) }}"
 ---
-{%- set latest = book.newestFirst[0] %}
+{%- set t = i18n[lang] %}
+{%- set ed = book[lang] %}
+{%- set latest = ed.newestFirst[0] %}
 <section class="cover">
-  <p class="eyebrow">Letters from Houston</p>
-  <h1>Words of Wisdom<br><span>from Mattress Mack</span></h1>
-  <p class="lede">Every so often Jim “Mattress Mack” McIngvale writes a letter to his customers: about faith, second chances, community and doing right by people. This is a growing book of those letters, one chapter at a time.</p>
-  <p class="count">{{ book.chapters.length }} chapter{{ "s" if book.chapters.length != 1 }}{% if latest %} · newest: {{ latest.date | longDate }}{% endif %}</p>
+  <p class="eyebrow">{{ t.eyebrow }}</p>
+  <h1>{{ t.titleLines[0] }}<br><span>{{ t.titleLines[1] }}</span></h1>
+  <p class="lede">{{ t.lede }}</p>
+  <p class="count">{{ t.chapterCount(ed.chapters.length) }}{% if latest %} · {{ t.newest }}: {{ latest.date | longDate(lang) }}{% endif %}</p>
 </section>
 
-{% if book.quotes.length %}
+{% if ed.quotes.length %}
 <section class="wisdom" aria-live="polite">
   <figure id="wisdom-card" class="wisdom-card">
     <blockquote id="wisdom-quote">“{{ latest.quote }}”</blockquote>
-    <figcaption>— Mattress Mack, <a id="wisdom-link" href="/chapters/{{ latest.slug }}/">{{ latest.title }}</a></figcaption>
+    <figcaption>— Mattress Mack, <a id="wisdom-link" href="{{ ('/chapters/' + latest.slug + '/') | locale(lang) }}">{{ latest.title }}</a></figcaption>
   </figure>
-  <button type="button" id="wisdom-btn" class="btn">Random wisdom</button>
-  <script type="application/json" id="wisdom-data">{{ book.quotes | json | safe }}</script>
+  <button type="button" id="wisdom-btn" class="btn">{{ t.randomWisdom }}</button>
+  <script type="application/json" id="wisdom-data">{{ ed.quotes | json | safe }}</script>
 </section>
 {% endif %}
 
 {% if latest %}
 <section class="latest">
-  <h2 class="section-title">Newest chapter</h2>
-  <a class="latest-card" href="/chapters/{{ latest.slug }}/">
-    <span class="num">Chapter {{ latest.number }}</span>
+  <h2 class="section-title">{{ t.newestChapter }}</h2>
+  <a class="latest-card" href="{{ ('/chapters/' + latest.slug + '/') | locale(lang) }}">
+    <span class="num">{{ t.chapter }} {{ latest.number }}</span>
     <strong>{{ latest.title }}</strong>
-    <span class="meta">{{ latest.date | longDate }} · {{ latest.readingMinutes }} min read</span>
+    <span class="meta">{{ latest.date | longDate(lang) }} · {{ t.minRead(latest.readingMinutes) }}</span>
   </a>
 </section>
 {% endif %}
 
 <section id="contents" class="contents">
-  <h2 class="section-title">Contents</h2>
-  {% if book.themes.length %}
-  <div class="chips" role="group" aria-label="Filter by theme">
-    <button type="button" class="chip is-active" data-theme="">All</button>
-    {% for t in book.themes %}<button type="button" class="chip" data-theme="{{ t.slug }}">{{ t.name }} <small>{{ t.chapters.length }}</small></button>{% endfor %}
+  <h2 class="section-title">{{ t.contents }}</h2>
+  {% if ed.themes.length %}
+  <div class="chips" role="group" aria-label="{{ t.filterByTheme }}">
+    <button type="button" class="chip is-active" data-theme="">{{ t.all }}</button>
+    {% for th in ed.themes %}<button type="button" class="chip" data-theme="{{ th.slug }}">{{ th.name }} <small>{{ th.chapters.length }}</small></button>{% endfor %}
   </div>
   {% endif %}
   <ol class="toc">
-    {% for c in book.chapters %}
-    <li data-themes="{% for t in c.themes %}{{ t | slugify }} {% endfor %}">
-      <a href="/chapters/{{ c.slug }}/">
+    {% for c in ed.chapters %}
+    <li data-themes="{% for th in c.themes %}{{ th.slug }} {% endfor %}">
+      <a href="{{ ('/chapters/' + c.slug + '/') | locale(lang) }}"{% if not c.translated %} lang="en"{% endif %}>
         <span class="num">{{ c.number }}</span>
-        <span class="toc-title">{{ c.title }}{% if c.draft %} <em class="draft">draft</em>{% endif %}</span>
-        <span class="toc-date">{{ c.date | longDate }}</span>
+        <span class="toc-title">{{ c.title }}{% if c.draft %} <em class="draft">{{ t.draft }}</em>{% endif %}</span>
+        <span class="toc-date">{{ c.date | longDate(lang) }}</span>
       </a>
     </li>
     {% else %}
-    <li class="empty">No chapters yet. Add a letter with <code>npm run ingest</code>.</li>
+    <li class="empty">{{ t.noChapters | safe }}</li>
     {% endfor %}
   </ol>
 </section>
 
 <section class="search-teaser">
-  <form action="/search/" method="get" role="search">
-    <label for="q" class="section-title">Search every letter</label>
-    <div class="search-row"><input id="q" name="q" type="search" placeholder="e.g. grace, Houston, family"><button class="btn" type="submit">Search</button></div>
+  <form action="{{ '/search/' | locale(lang) }}" method="get" role="search">
+    <label for="q" class="section-title">{{ t.searchEvery }}</label>
+    <div class="search-row"><input id="q" name="q" type="search" placeholder="{{ t.searchPlaceholder }}"><button class="btn" type="submit">{{ t.searchButton }}</button></div>
   </form>
 </section>
 
 <section id="downloads" class="downloads">
-  <h2 class="section-title">Take the book with you</h2>
+  <h2 class="section-title">{{ t.takeWithYou }}</h2>
   <div class="dl-row">
-    <a class="btn btn-outline" href="{{ site.downloads.pdf }}" download>Download PDF</a>
-    <a class="btn btn-outline" href="{{ site.downloads.epub }}" download>Download EPUB (e-reader)</a>
+    <a class="btn btn-outline" href="{{ site.downloads[lang].pdf }}" download>{{ t.downloadPdf }}</a>
+    <a class="btn btn-outline" href="{{ site.downloads[lang].epub }}" download>{{ t.downloadEpub }}</a>
   </div>
-  <p class="hint">Rebuilt automatically each time a new chapter is added.</p>
+  <p class="hint">{{ t.rebuiltHint }}</p>
 </section>

@@ -1,5 +1,5 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
-import { formatDate } from "./scripts/lib/chapters.mjs";
+import { formatDate, localePath } from "./scripts/lib/i18n.mjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
@@ -18,7 +18,9 @@ export default function (eleventyConfig) {
   // Rebuild when a chapter changes (chapters live outside src/)
   eleventyConfig.addWatchTarget("chapters/");
 
-  eleventyConfig.addFilter("longDate", formatDate);
+  eleventyConfig.addFilter("longDate", (iso, lang) => formatDate(iso, lang));
+  // "/themes/" | locale("es") → "/es/themes/"
+  eleventyConfig.addFilter("locale", (p, lang) => localePath(p, lang));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("year", (iso) => String(iso).slice(0, 4));
 

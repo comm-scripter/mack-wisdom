@@ -1,21 +1,26 @@
 ---
 layout: base.njk
 pagination:
-  data: book.themes
+  data: book.themePages
   size: 1
-  alias: theme
-permalink: "/themes/{{ theme.slug }}/"
+  alias: item
+permalink: "{{ ('/themes/' + item.theme.slug + '/') | locale(item.lang) }}"
 eleventyComputed:
-  title: "Theme: {{ theme.name }}"
+  lang: "{{ item.lang }}"
+  path: "/themes/{{ item.theme.slug }}/"
+  title: "{{ i18n[item.lang].themeTitle(item.theme.name) }}"
 ---
+{%- set theme = item.theme %}
+{%- set lang = item.lang %}
+{%- set t = i18n[lang] %}
 <section class="theme-page">
-  <p class="eyebrow"><a href="/themes/">All themes</a></p>
+  <p class="eyebrow"><a href="{{ '/themes/' | locale(lang) }}">{{ t.allThemes }}</a></p>
   <h1>{{ theme.name }}</h1>
-  <p class="count">{{ theme.chapters.length }} chapter{{ "s" if theme.chapters.length != 1 }}</p>
+  <p class="count">{{ t.chapterCount(theme.chapters.length) }}</p>
   <ul class="quote-list">
     {% for c in theme.chapters %}
-    <li>
-      <a href="/chapters/{{ c.slug }}/"><span class="num">Chapter {{ c.number }}</span> <strong>{{ c.title }}</strong></a>
+    <li{% if not c.translated %} lang="en"{% endif %}>
+      <a href="{{ ('/chapters/' + c.slug + '/') | locale(lang) }}"><span class="num" lang="{{ lang }}">{{ t.chapter }} {{ c.number }}</span> <strong>{{ c.title }}</strong></a>
       <blockquote>“{{ c.quote }}”</blockquote>
     </li>
     {% endfor %}
