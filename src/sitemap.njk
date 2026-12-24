@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for e in book.editions %}
+  <url><loc>{{ site.url }}{{ "/" | locale(e.lang) }}</loc></url>
+  <url><loc>{{ site.url }}{{ "/themes/" | locale(e.lang) }}</loc></url>
+{%- endfor %}
+{%- for p in book.chapterPages %}
+  <url><loc>{{ site.url }}{{ ("/chapters/" + p.chapter.slug + "/") | locale(p.lang) }}</loc></url>
+{%- endfor %}
+{%- for p in book.themePages %}
+  <url><loc>{{ site.url }}{{ ("/themes/" + p.theme.slug + "/") | locale(p.lang) }}</loc></url>
+{%- endfor %}
+</urlset>

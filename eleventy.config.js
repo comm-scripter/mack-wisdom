@@ -7,6 +7,8 @@ export default function (eleventyConfig) {
   // Original letter images and site assets
   eleventyConfig.addPassthroughCopy({ "chapters/img": "img" });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // Files served as-is from the site root (Google Search Console verification: keep it, or the site loses its verified status)
+  eleventyConfig.addPassthroughCopy({ "src/static": "." });
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource/lora/files/lora-latin-400-normal.woff2": "assets/fonts/lora-400.woff2",
     "node_modules/@fontsource/lora/files/lora-latin-400-italic.woff2": "assets/fonts/lora-400i.woff2",
