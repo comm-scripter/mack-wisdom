@@ -7,6 +7,16 @@ Image ads in English (`en/`) and Spanish (`es/`). Each one carries a QR code to 
 
 Regenerate with `npm run ads`, for example after a new letter or to use a different quote. The quote ads are chosen in `QUOTE_SLUGS` in `scripts/ads.mjs`; `AD_QUOTES` there swaps in a different line from the letter.
 
+## Which ads bring people in
+
+Each QR code is tagged, and the results show in the **Campaigns** list at https://mack-wisdom.goatcounter.com:
+
+- **Campaign** is the ad: `book`, `forgiveness`, `money-cant-buy`, `second-chances` or `christmas`.
+- **Source** is the size: `qr-square`, `qr-story` or `qr-wide`.
+- **Language** shows in the page visited: `/mack-wisdom/` or `/mack-wisdom/es/`.
+
+The links in the captions below are not tagged. They count as ordinary visits.
+
 ## Which file goes where
 
 | File suffix | Size | Use for |

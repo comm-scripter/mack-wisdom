@@ -24,6 +24,15 @@ const AD_QUOTES = {
   },
 };
 
+// Names for the ads in GoatCounter's Campaigns list (see qrSource). Printed QR
+// codes can't be changed, so don't rename one that is already in use
+const CAMPAIGNS = {
+  "the-importance-of-forgiveness": "forgiveness",
+  "the-things-money-cant-buy": "money-cant-buy",
+  "why-i-choose-to-believe-in-second-chances": "second-chances",
+  "celebrating-the-true-meaning-of-christmas": "christmas",
+};
+
 // Stories: Instagram/TikTok overlay their own UI on roughly the top and bottom 250px
 const STORY_SAFE = 250;
 
@@ -65,6 +74,16 @@ const img = (src, size) => ({ type: "img", props: { src, width: size, height: si
 
 const siteUrl = (lang) => `${SITE_URL}${strings(lang).prefix}/`;
 const shownUrl = (lang) => siteUrl(lang).replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+// QR code tagged with the ad (utm_campaign) and its size (utm_source), so
+// GoatCounter shows which ad a visitor scanned. It's vector art (SVG), so it
+// stays crisp at any size it's drawn
+async function qrSource(lang, campaign, fmt) {
+  const url = `${siteUrl(lang)}?utm_campaign=${campaign}&utm_source=qr-${fmt}`;
+  const svg = await QRCode.toString(url, { type: "svg", errorCorrectionLevel: "M", margin: 1, color: { dark: C.navy, light: C.white } });
+  const src = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+  return () => src;
+}
 
 // QR on a white card, with "scan to read" and the address beside or below it
 function qrBlock(qr, lang, s, { stacked = false } = {}) {
@@ -119,7 +138,7 @@ function quoteAd(lang, { w, h: hgt }, qr, chapter) {
   const pad = wide ? 56 : story ? 96 : 80;
   const s = wide ? 0.62 : 1;
   const qText = `“${chapter.quote}”`;
-  const quoteBox = wide ? [w * 0.6, hgt * 0.5] : story ? [w - pad * 2, hgt * 0.26] : [w - pad * 2, hgt * (qText.length > 140 ? 0.27 : 0.34)]; // long quotes: leave room for the QR band
+  const quoteBox = wide ? [w * 0.6, hgt * 0.5] : story ? [w - pad * 2, hgt * 0.26] : [w - pad * 2, hgt * (qText.length > 140 ? 0.27 : 0.3)]; // long quotes: leave room for the QR band
   const size = quoteSize(qText, ...quoteBox, wide ? 46 : story ? 80 : 66);
 
   const eyebrow = h("div", { fontFamily: "Inter", fontWeight: 600, fontSize: 24 * s, letterSpacing: 5 * s, textTransform: "uppercase", color: C.gold }, t.title);
@@ -155,20 +174,16 @@ async function render(node, w, hgt, file) {
 
 const written = [];
 for (const lang of LANG_CODES) {
-  // The QR code is vector art (SVG), so it stays crisp at any size it's drawn
-  const qrSvg = await QRCode.toString(siteUrl(lang), { type: "svg", errorCorrectionLevel: "M", margin: 1, color: { dark: C.navy, light: C.white } });
-  const qrSrc = `data:image/svg+xml;base64,${Buffer.from(qrSvg).toString("base64")}`;
-  const qr = () => qrSrc;
   const chapters = loadChapters({ lang });
   for (const [fmt, dims] of Object.entries(FORMATS)) {
     const file = path.join(OUT, lang, `book-${fmt}.png`);
-    await render(bookAd(lang, dims, qr), dims.w, dims.h, file);
+    await render(bookAd(lang, dims, await qrSource(lang, "book", fmt)), dims.w, dims.h, file);
     written.push(file);
     for (const slug of QUOTE_SLUGS) {
       const c = chapters.find((x) => x.slug === slug);
       if (!c) continue;
       const f = path.join(OUT, lang, `quote-${slug}-${fmt}.png`);
-      await render(quoteAd(lang, dims, qr, { ...c, quote: AD_QUOTES[slug]?.[lang] ?? c.quote }), dims.w, dims.h, f);
+      await render(quoteAd(lang, dims, await qrSource(lang, CAMPAIGNS[slug] ?? slug, fmt), { ...c, quote: AD_QUOTES[slug]?.[lang] ?? c.quote }), dims.w, dims.h, f);
       written.push(f);
     }
   }
