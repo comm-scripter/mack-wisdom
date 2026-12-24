@@ -25,6 +25,10 @@
   {%- endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ path }}">
   {%- endif %}
+  {%- if path == "/search/" %}
+  {#- Keep visitors' search words out of the referrer that the next page's visit count reports #}
+  <meta name="referrer" content="strict-origin">
+  {%- endif %}
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
   {% block head %}{% endblock %}
@@ -50,8 +54,13 @@
   </main>
   <footer class="footer">
     <p>{{ t.footer | safe }}</p>
+    {% if site.goatcounter %}<p>{{ t.privacyNote | safe }}</p>{% endif %}
   </footer>
   <script src="/assets/app.js" defer></script>
+  {#- The search page is not counted: its address contains what the visitor typed #}
+  {%- if site.goatcounter and path != "/search/" %}
+  <script data-goatcounter="{{ site.goatcounter }}" async src="https://gc.zgo.at/count.js"></script>
+  {%- endif %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

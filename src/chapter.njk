@@ -42,7 +42,7 @@ eleventyComputed:
 </article>
 
 <aside class="chapter-tools" data-pagefind-ignore>
-  <button type="button" class="btn" data-share data-title="{{ chapter.title }}" data-text="“{{ chapter.quote }}” — Mattress Mack">{{ t.share }}</button>
+  <button type="button" class="btn" data-share data-goatcounter-click="share-{{ lang }}-{{ chapter.slug }}" data-goatcounter-title="Share: {{ chapter.title }}" data-title="{{ chapter.title }}" data-text="“{{ chapter.quote }}” — Mattress Mack">{{ t.share }}</button>
   <a class="btn btn-outline" href="{{ ('/cards/' + chapter.slug + '.png') | locale(lang) }}" download="{{ chapter.slug }}-{{ t.cardFile }}.png">{{ t.downloadCard }}</a>
   {% if chapter.original %}
   <details class="original">

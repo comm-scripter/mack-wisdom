@@ -73,8 +73,8 @@ permalink: "{{ '/' | locale(lang) }}"
 <section id="downloads" class="downloads">
   <h2 class="section-title">{{ t.takeWithYou }}</h2>
   <div class="dl-row">
-    <a class="btn btn-outline" href="{{ site.downloads[lang].pdf }}" download>{{ t.downloadPdf }}</a>
-    <a class="btn btn-outline" href="{{ site.downloads[lang].epub }}" download>{{ t.downloadEpub }}</a>
+    <a class="btn btn-outline" href="{{ site.downloads[lang].pdf }}" download data-goatcounter-click="download-pdf-{{ lang }}" data-goatcounter-title="PDF download ({{ lang }})">{{ t.downloadPdf }}</a>
+    <a class="btn btn-outline" href="{{ site.downloads[lang].epub }}" download data-goatcounter-click="download-epub-{{ lang }}" data-goatcounter-title="EPUB download ({{ lang }})">{{ t.downloadEpub }}</a>
   </div>
   <p class="hint">{{ t.rebuiltHint }}</p>
 </section>

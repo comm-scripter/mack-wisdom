@@ -20,6 +20,7 @@ export const LANGS = {
     nav: { chapters: "Chapters", themes: "Themes", search: "Search", download: "Download" },
     footer:
       "An unofficial fan collection of Jim “Mattress Mack” McIngvale’s “From Mack” letters to Gallery Furniture customers, shared with gratitude. Words belong to their author. Not affiliated with or endorsed by <a href=\"https://www.galleryfurniture.com/\" rel=\"noopener\">Gallery Furniture</a>.",
+    privacyNote: "Visits are counted anonymously with <a href=\"https://www.goatcounter.com/\" rel=\"noopener\">GoatCounter</a>: no cookies, no ad tracking.",
     eyebrow: "Letters from Houston",
     lede: "Every so often Jim “Mattress Mack” McIngvale writes a letter to his customers: about faith, second chances, community and doing right by people. This is a growing book of those letters, one chapter at a time.",
     chapterCount: (n) => `${n} chapter${n === 1 ? "" : "s"}`,
@@ -84,6 +85,7 @@ export const LANGS = {
     nav: { chapters: "Capítulos", themes: "Temas", search: "Buscar", download: "Descargar" },
     footer:
       "Una colección no oficial, hecha por admiradores, de las cartas “From Mack” de Jim “Mattress Mack” McIngvale a los clientes de Gallery Furniture, compartida con gratitud. Las palabras pertenecen a su autor; las traducciones al español no son oficiales. Sin afiliación ni respaldo de <a href=\"https://www.galleryfurniture.com/\" rel=\"noopener\">Gallery Furniture</a>.",
+    privacyNote: "Las visitas se cuentan de forma anónima con <a href=\"https://www.goatcounter.com/\" rel=\"noopener\">GoatCounter</a>: sin cookies ni rastreo publicitario.",
     eyebrow: "Cartas desde Houston",
     lede: "De vez en cuando, Jim “Mattress Mack” McIngvale les escribe una carta a sus clientes: sobre la fe, las segundas oportunidades, la comunidad y cómo tratar bien a la gente. Este es un libro que sigue creciendo con esas cartas, un capítulo a la vez.",
     chapterCount: (n) => `${n} capítulo${n === 1 ? "" : "s"}`,
