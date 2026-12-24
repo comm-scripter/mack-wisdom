@@ -15,7 +15,14 @@ import { LANG_CODES, strings } from "./lib/i18n.mjs";
 const SITE_URL = process.env.SITE_URL ?? "https://comm-scripter.github.io/mack-wisdom";
 const OUT = path.join(ROOT, "ads");
 // Letters whose quotes headline the quote ads
-const QUOTE_SLUGS = ["the-importance-of-forgiveness", "the-things-money-cant-buy", "why-i-choose-to-believe-in-second-chances"];
+const QUOTE_SLUGS = ["the-importance-of-forgiveness", "the-things-money-cant-buy", "why-i-choose-to-believe-in-second-chances", "celebrating-the-true-meaning-of-christmas"];
+// Lines to use in an ad instead of the chapter's own `quote:`
+const AD_QUOTES = {
+  "celebrating-the-true-meaning-of-christmas": {
+    en: "My Christmas wish is that every family finds peace, every heart finds hope and every child knows the joy of being deeply loved.",
+    es: "Mi deseo de Navidad es que cada familia encuentre paz, que cada corazón encuentre esperanza y que cada niño conozca la alegría de ser profundamente amado.",
+  },
+};
 
 // Stories: Instagram/TikTok overlay their own UI on roughly the top and bottom 250px
 const STORY_SAFE = 250;
@@ -112,7 +119,7 @@ function quoteAd(lang, { w, h: hgt }, qr, chapter) {
   const pad = wide ? 56 : story ? 96 : 80;
   const s = wide ? 0.62 : 1;
   const qText = `“${chapter.quote}”`;
-  const quoteBox = wide ? [w * 0.6, hgt * 0.5] : story ? [w - pad * 2, hgt * 0.26] : [w - pad * 2, hgt * 0.34];
+  const quoteBox = wide ? [w * 0.6, hgt * 0.5] : story ? [w - pad * 2, hgt * 0.26] : [w - pad * 2, hgt * (qText.length > 140 ? 0.27 : 0.34)]; // long quotes: leave room for the QR band
   const size = quoteSize(qText, ...quoteBox, wide ? 46 : story ? 80 : 66);
 
   const eyebrow = h("div", { fontFamily: "Inter", fontWeight: 600, fontSize: 24 * s, letterSpacing: 5 * s, textTransform: "uppercase", color: C.gold }, t.title);
@@ -161,7 +168,7 @@ for (const lang of LANG_CODES) {
       const c = chapters.find((x) => x.slug === slug);
       if (!c) continue;
       const f = path.join(OUT, lang, `quote-${slug}-${fmt}.png`);
-      await render(quoteAd(lang, dims, qr, c), dims.w, dims.h, f);
+      await render(quoteAd(lang, dims, qr, { ...c, quote: AD_QUOTES[slug]?.[lang] ?? c.quote }), dims.w, dims.h, f);
       written.push(f);
     }
   }

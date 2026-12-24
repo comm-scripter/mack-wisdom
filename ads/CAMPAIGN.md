@@ -5,7 +5,7 @@ Image ads in English (`en/`) and Spanish (`es/`). Each one carries a QR code to 
 - English: https://comm-scripter.github.io/mack-wisdom/
 - Spanish: https://comm-scripter.github.io/mack-wisdom/es/
 
-Regenerate with `npm run ads`, for example after a new letter or to use a different quote. The quote ads are chosen in `QUOTE_SLUGS` in `scripts/ads.mjs`.
+Regenerate with `npm run ads`, for example after a new letter or to use a different quote. The quote ads are chosen in `QUOTE_SLUGS` in `scripts/ads.mjs`; `AD_QUOTES` there swaps in a different line from the letter.
 
 ## Which file goes where
 
@@ -21,6 +21,7 @@ Regenerate with `npm run ads`, for example after a new letter or to use a differ
 | `quote-the-importance-of-forgiveness-*` | "Forgiveness doesn't change what happened yesterday…" |
 | `quote-the-things-money-cant-buy-*` | "Some of the most valuable things we'll ever have can't be bought at all." |
 | `quote-why-i-choose-to-believe-in-second-chances-*` | "Grace doesn't tell us that our mistakes don't matter…" |
+| `quote-celebrating-the-true-meaning-of-christmas-*` | "My Christmas wish is that every family finds peace…" (seasonal) |
 
 Every ad says it's an unofficial fan collection, not affiliated with Gallery Furniture. Keep that line, and the same disclosure in captions, so nobody takes the ads for Gallery Furniture's own.
 
@@ -77,6 +78,20 @@ Put the link in the post where the platform allows it. On Instagram, use "link i
 > "La gracia no nos dice que nuestros errores no importan. La gracia nos dice que no tienen por qué tener la última palabra". — Mattress Mack
 > Lee "Por qué creo en las segundas oportunidades": https://comm-scripter.github.io/mack-wisdom/es/chapters/why-i-choose-to-believe-in-second-chances/
 > #SegundasOportunidades #Gracia #Fe #Houston
+
+### Christmas: `quote-celebrating-the-true-meaning-of-christmas-*`
+
+**EN**
+> "My Christmas wish is that every family finds peace, every heart finds hope and every child knows the joy of being deeply loved." — Mattress Mack
+> Read the whole letter, "Celebrating the True Meaning of Christmas," free online: https://comm-scripter.github.io/mack-wisdom/chapters/celebrating-the-true-meaning-of-christmas/
+> Unofficial fan collection, shared with gratitude.
+> #MerryChristmas #Faith #Hope #Houston #MattressMack
+
+**ES**
+> "Mi deseo de Navidad es que cada familia encuentre paz, que cada corazón encuentre esperanza y que cada niño conozca la alegría de ser profundamente amado". — Mattress Mack
+> Lee la carta completa, "Celebrar el verdadero significado de la Navidad", gratis en línea: https://comm-scripter.github.io/mack-wisdom/es/chapters/celebrating-the-true-meaning-of-christmas/
+> Colección no oficial de admiradores, compartida con gratitud.
+> #FelizNavidad #Fe #Esperanza #Houston #MattressMack
 
 ## Suggested rollout (two weeks)
 
