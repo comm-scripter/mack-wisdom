@@ -15,7 +15,7 @@ import { LANG_CODES, strings } from "./lib/i18n.mjs";
 const SITE_URL = process.env.SITE_URL ?? "https://comm-scripter.github.io/mack-wisdom";
 const OUT = path.join(ROOT, "ads");
 // Letters whose quotes headline the quote ads
-const QUOTE_SLUGS = ["the-importance-of-forgiveness", "the-things-money-cant-buy", "why-i-choose-to-believe-in-second-chances", "celebrating-the-true-meaning-of-christmas"];
+const QUOTE_SLUGS = ["the-importance-of-forgiveness", "the-things-money-cant-buy", "why-i-choose-to-believe-in-second-chances", "celebrating-the-true-meaning-of-christmas", "the-miracle-of-bethlehem"];
 // Lines to use in an ad instead of the chapter's own `quote:`
 const AD_QUOTES = {
   "celebrating-the-true-meaning-of-christmas": {
@@ -31,6 +31,7 @@ const CAMPAIGNS = {
   "the-things-money-cant-buy": "money-cant-buy",
   "why-i-choose-to-believe-in-second-chances": "second-chances",
   "celebrating-the-true-meaning-of-christmas": "christmas",
+  "the-miracle-of-bethlehem": "bethlehem",
 };
 
 // Stories: Instagram/TikTok overlay their own UI on roughly the top and bottom 250px

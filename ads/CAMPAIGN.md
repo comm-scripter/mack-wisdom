@@ -11,7 +11,7 @@ Regenerate with `npm run ads`, for example after a new letter or to use a differ
 
 Each QR code is tagged, and the results show in the **Campaigns** list at https://mack-wisdom.goatcounter.com:
 
-- **Campaign** is the ad: `book`, `forgiveness`, `money-cant-buy`, `second-chances` or `christmas`.
+- **Campaign** is the ad: `book`, `forgiveness`, `money-cant-buy`, `second-chances`, `christmas` or `bethlehem`.
 - **Source** is the size: `qr-square`, `qr-story` or `qr-wide`.
 - **Language** shows in the page visited: `/mack-wisdom/` or `/mack-wisdom/es/`.
 
@@ -32,6 +32,7 @@ The links in the captions below are not tagged. They count as ordinary visits.
 | `quote-the-things-money-cant-buy-*` | "Some of the most valuable things we'll ever have can't be bought at all." |
 | `quote-why-i-choose-to-believe-in-second-chances-*` | "Grace doesn't tell us that our mistakes don't matter…" |
 | `quote-celebrating-the-true-meaning-of-christmas-*` | "My Christmas wish is that every family finds peace…" (seasonal) |
+| `quote-the-miracle-of-bethlehem-*` | "In those humble surroundings, the world received the greatest gift…" (seasonal) |
 
 Every ad says it's an unofficial fan collection, not affiliated with Gallery Furniture. Keep that line, and the same disclosure in captions, so nobody takes the ads for Gallery Furniture's own.
 
@@ -102,6 +103,20 @@ Put the link in the post where the platform allows it. On Instagram, use "link i
 > Lee la carta completa, "Celebrar el verdadero significado de la Navidad", gratis en línea: https://comm-scripter.github.io/mack-wisdom/es/chapters/celebrating-the-true-meaning-of-christmas/
 > Colección no oficial de admiradores, compartida con gratitud.
 > #FelizNavidad #Fe #Esperanza #Houston #MattressMack
+
+### The miracle of Bethlehem: `quote-the-miracle-of-bethlehem-*`
+
+**EN**
+> "In those humble surroundings, the world received the greatest gift in human history." — Mattress Mack
+> Read his Christmas Day letter, "The Miracle of Bethlehem," free online: https://comm-scripter.github.io/mack-wisdom/chapters/the-miracle-of-bethlehem/
+> Unofficial fan collection, shared with gratitude.
+> #MerryChristmas #Bethlehem #Faith #Houston #MattressMack
+
+**ES**
+> "En aquel entorno humilde, el mundo recibió el regalo más grande de la historia de la humanidad". — Mattress Mack
+> Lee su carta del día de Navidad, "El milagro de Belén", gratis en línea: https://comm-scripter.github.io/mack-wisdom/es/chapters/the-miracle-of-bethlehem/
+> Colección no oficial de admiradores, compartida con gratitud.
+> #FelizNavidad #Belén #Fe #Houston #MattressMack
 
 ## Suggested rollout (two weeks)
 
