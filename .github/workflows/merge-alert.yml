@@ -1,0 +1,24 @@
+# Alerts the owner when a pull request is waiting to be merged.
+# GitHub sends no alert for pull requests opened under your own account, so a bot mentions you instead.
+name: Merge alert
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  alert:
+    # Skip drafts, and pull requests from other people's copies of this repo.
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mention the owner
+        run: gh pr comment "$PR" --body "@$OWNER, this is ready for you to review. Merge it to publish."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          OWNER: ${{ github.repository_owner }}
